@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "solarflare"
+version = "0.1.0"
+description = "Solar active region flare forecasting prototype"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "xgboost",
+    "torch",
+    "torchvision",
+    "sunpy",
+    "drms",
+    "astropy",
+    "fastapi",
+    "uvicorn",
+    "pydantic>=2.0",
+    "streamlit",
+    "plotly",
+    "pyyaml",
+    "tqdm",
+    "captum",
+    "shap",
+    "mlflow",
+    "python-dotenv",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff>=0.1.0",
+    "httpx",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/solarflare"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

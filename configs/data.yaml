@@ -1,0 +1,44 @@
+seed: 42
+date_range:
+  start: "2012-01-01"      # pilot: can use shorter e.g. 3 months
+  end: "2016-12-31"
+cadence_minutes: 60          # sampling step inside the window
+window_hours: 24             # input history
+horizon_hours: 24            # prediction horizon
+flare_threshold: "M1.0"      # M- and X-class count as positive
+sharp_series: "hmi.sharp_cea_720s"   # VERIFY against JSOC
+image_size: 128
+channels: ["Br"]             # later: add AIA e.g. ["Br", "aia193", "aia304"]
+sharp_params:
+  - "USFLUX"
+  - "TOTUSJH"
+  - "TOTUSJZ"
+  - "SAVNCPP"
+  - "TOTPOT"
+  - "MEANSHR"
+  - "SHRGT45"
+  - "R_VALUE"
+  - "AREA_ACR"
+  - "MEANGAM"
+  - "MEANGBT"
+  - "MEANGBZ"
+  - "MEANGBH"
+  - "MEANJZD"
+  - "MEANALP"
+  - "MEANJZH"
+  - "ABSNJZH"
+  - "MEANPOT"
+splits:
+  method: "chronological_ar_disjoint"
+  train_frac: 0.7
+  val_frac: 0.15
+  test_frac: 0.15
+  gap_hours: 48              # buffer between splits to prevent window overlap
+filters:
+  max_central_meridian_deg: 70   # drop samples too close to the limb
+  max_missing_frame_pct: 0.25
+  max_consecutive_missing_frames: 2
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
