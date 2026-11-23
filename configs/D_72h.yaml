@@ -1,0 +1,11 @@
+experiment_id: D_72h
+variant: D
+window_hours: 72
+cadence_hours: 6
+use_sharp_fusion: true
+use_pil_attention: true
+loss: wbce
+epochs: 15
+batch_size: 32
+lr: 0.0003
+seeds: [0, 1, 2, 3, 4]

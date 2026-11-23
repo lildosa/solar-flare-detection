@@ -1,0 +1,4 @@
+split,period,unique_active_regions,total_planned_observations,completed_observations,pending_observations,observation_completion_pct,complete_sequences_24h,positive_windows_24h,negative_windows_24h,complete_sequences_48h,positive_windows_48h,negative_windows_48h,complete_sequences_72h,positive_windows_72h,negative_windows_72h
+train,Feb 2011,20,657,657,0,100.0,597,37,560,517,37,480,437,37,400
+val,Mar 2012,40,1150,1150,0,100.0,1030,43,987,870,39,831,710,34,676
+test,Jan 2014,42,1263,1263,0,100.0,1107,35,1072,899,30,869,691,25,666

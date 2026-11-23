@@ -1,0 +1,10 @@
+split,horizon,required_frames,indep_complete_sequences,reported_complete_sequences,complete_seq_discrepancy,indep_positive_windows,reported_positive_windows,pos_window_discrepancy,indep_negative_windows,reported_negative_windows,neg_window_discrepancy,audit_verdict
+train,24h,4,597,597,0,37,37,0,560,560,0,MATCH
+train,48h,8,517,517,0,37,37,0,480,480,0,MATCH
+train,72h,12,437,437,0,37,37,0,400,400,0,MATCH
+val,24h,4,1030,1030,0,43,43,0,987,987,0,MATCH
+val,48h,8,870,870,0,39,39,0,831,831,0,MATCH
+val,72h,12,710,710,0,34,34,0,676,676,0,MATCH
+test,24h,4,1107,1107,0,35,35,0,1072,1072,0,MATCH
+test,48h,8,899,899,0,30,30,0,869,869,0,MATCH
+test,72h,12,691,691,0,25,25,0,666,666,0,MATCH

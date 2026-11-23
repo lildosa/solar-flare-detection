@@ -1,0 +1,103 @@
+harpnum,noaa_ar,split,expected_observations,downloaded_observations,missing_observations,coverage_percentage,missing_segments,status
+355,11150,train,29,9,20,31.03,All 7 segments for missing frames,PARTIAL
+358,11153,train,21,9,12,42.86,All 7 segments for missing frames,PARTIAL
+359,11155,train,24,9,15,37.5,All 7 segments for missing frames,PARTIAL
+361,11156,train,27,5,22,18.52,All 7 segments for missing frames,PARTIAL
+362,11158,train,34,3,31,8.82,All 7 segments for missing frames,PARTIAL
+364,Unassigned/Quiet,train,48,0,48,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+366,Unassigned/Quiet,train,20,0,20,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+367,Unassigned/Quiet,train,38,0,38,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+369,Unassigned/Quiet,train,36,0,36,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+371,Unassigned/Quiet,train,35,0,35,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+372,Unassigned/Quiet,train,39,0,39,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+377,11158,train,46,1,45,2.17,All 7 segments for missing frames,PARTIAL
+378,Unassigned/Quiet,train,35,0,35,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+380,Unassigned/Quiet,train,40,0,40,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+381,Unassigned/Quiet,train,44,0,44,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+384,11161,train,53,0,53,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+390,Unassigned/Quiet,train,32,0,32,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+392,11162,train,21,0,21,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+393,11163,train,19,0,19,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+394,Unassigned/Quiet,train,16,0,16,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1422,Unassigned/Quiet,val,24,0,24,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1425,Unassigned/Quiet,val,25,0,25,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1430,Unassigned/Quiet,val,13,0,13,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1441,Unassigned/Quiet,val,26,0,26,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1445,Unassigned/Quiet,val,24,0,24,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1446,Unassigned/Quiet,val,37,0,37,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1447,Unassigned/Quiet,val,52,0,52,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1449,"11429,11430",val,58,1,57,1.72,All 7 segments for missing frames,PARTIAL
+1450,Unassigned/Quiet,val,13,0,13,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1453,Unassigned/Quiet,val,12,0,12,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1455,Unassigned/Quiet,val,28,0,28,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1456,Unassigned/Quiet,val,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1457,Unassigned/Quiet,val,46,0,46,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1460,Unassigned/Quiet,val,21,0,21,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1461,11432,val,54,0,54,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1462,Unassigned/Quiet,val,37,0,37,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1464,11434,val,54,0,54,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1465,11433,val,53,1,52,1.89,All 7 segments for missing frames,PARTIAL
+1470,Unassigned/Quiet,val,26,0,26,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1471,Unassigned/Quiet,val,45,0,45,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1472,Unassigned/Quiet,val,37,0,37,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1475,Unassigned/Quiet,val,35,0,35,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1477,Unassigned/Quiet,val,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1478,Unassigned/Quiet,val,42,0,42,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1479,Unassigned/Quiet,val,12,0,12,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1480,Unassigned/Quiet,val,24,0,24,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1483,Unassigned/Quiet,val,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1484,Unassigned/Quiet,val,35,0,35,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1485,Unassigned/Quiet,val,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1488,Unassigned/Quiet,val,39,0,39,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1489,Unassigned/Quiet,val,17,0,17,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1492,Unassigned/Quiet,val,33,0,33,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1493,Unassigned/Quiet,val,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1495,Unassigned/Quiet,val,29,0,29,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1497,Unassigned/Quiet,val,25,0,25,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1500,11436,val,28,0,28,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1501,Unassigned/Quiet,val,22,0,22,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1504,Unassigned/Quiet,val,21,0,21,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1506,Unassigned/Quiet,val,17,0,17,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+1510,Unassigned/Quiet,val,16,0,16,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3535,11943,test,18,0,18,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3542,Unassigned/Quiet,test,27,0,27,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3557,Unassigned/Quiet,test,20,0,20,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3558,Unassigned/Quiet,test,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3560,Unassigned/Quiet,test,28,0,28,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3561,Unassigned/Quiet,test,28,0,28,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3563,11944,test,56,0,56,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3569,Unassigned/Quiet,test,27,0,27,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3572,Unassigned/Quiet,test,12,0,12,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3574,Unassigned/Quiet,test,22,0,22,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3575,Unassigned/Quiet,test,41,0,41,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3576,Unassigned/Quiet,test,21,0,21,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3578,Unassigned/Quiet,test,37,0,37,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3580,11946,test,43,0,43,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3584,Unassigned/Quiet,test,16,0,16,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3586,Unassigned/Quiet,test,44,0,44,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3587,11949,test,13,0,13,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3590,Unassigned/Quiet,test,23,0,23,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3591,Unassigned/Quiet,test,28,0,28,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3595,Unassigned/Quiet,test,30,0,30,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3601,Unassigned/Quiet,test,52,0,52,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3604,Unassigned/Quiet,test,30,0,30,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3608,11953,test,45,1,44,2.22,All 7 segments for missing frames,PARTIAL
+3610,Unassigned/Quiet,test,44,0,44,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3611,Unassigned/Quiet,test,45,0,45,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3612,Unassigned/Quiet,test,29,0,29,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3613,Unassigned/Quiet,test,23,0,23,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3619,Unassigned/Quiet,test,15,0,15,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3620,Unassigned/Quiet,test,59,0,59,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3624,Unassigned/Quiet,test,12,0,12,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3629,Unassigned/Quiet,test,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3631,Unassigned/Quiet,test,50,0,50,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3635,Unassigned/Quiet,test,37,0,37,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3647,Unassigned/Quiet,test,49,0,49,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3648,Unassigned/Quiet,test,47,0,47,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3658,Unassigned/Quiet,test,30,0,30,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3664,Unassigned/Quiet,test,29,0,29,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3668,Unassigned/Quiet,test,36,0,36,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3677,Unassigned/Quiet,test,20,0,20,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3681,Unassigned/Quiet,test,23,0,23,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3683,Unassigned/Quiet,test,14,0,14,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING
+3685,Unassigned/Quiet,test,12,0,12,0.0,"magnetogram,Br,Bp,Bt,bitmap,continuum,Dopplergram",PENDING

@@ -1,0 +1,11 @@
+experiment_id: B_24h
+variant: B
+window_hours: 24
+cadence_hours: 6
+use_sharp_fusion: false
+use_pil_attention: false
+loss: wbce
+epochs: 15
+batch_size: 32
+lr: 0.0003
+seeds: [0, 1, 2, 3, 4]

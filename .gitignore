@@ -1,4 +1,4 @@
-# Git ignore rules for Solar Flare Forecast Prototype
+# Git ignore rules — Solar Flare Detection
 
 # Python
 __pycache__/
@@ -27,12 +27,15 @@ wheels/
 venv/
 ENV/
 
-# Project data and artifacts (Section 2 of AGENTS.md)
+# Large raw data and model artifacts (DO NOT COMMIT — multi-GB)
 data/
+runs/
+backups/
 artifacts/
 
 # Secrets and environment
 .env
+.env.*
 
 # Testing & linting
 .pytest_cache/
@@ -45,3 +48,23 @@ htmlcov/
 .vscode/
 *.swp
 *.swo
+
+# Temporary files
+*.tmp
+*.log
+/tmp/
+
+# Scratch & extracted results
+results/processed_images/
+results/image_flare_forecasts.*
+results/docx_extracted_text.txt
+
+# Legacy/scratch Word docs
+*.docx
+generate_updated_docx.py
+generate_verification_docx.py
+process_images.py
+solarflare.jpeg
+solarflare1png.png
+solarflare2.jpg
+solarflare4.png

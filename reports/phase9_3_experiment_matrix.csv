@@ -1,0 +1,7 @@
+experiment_id,variant,window_hours,n_frames,train_samples,train_pos,train_neg,val_samples,val_pos,val_neg,test_samples,test_pos,test_neg,common_test_samples,common_test_pos,common_test_neg,cnn_embed_dim,lstm_hidden_dim,use_sharp,use_pil,seeds,epochs,batch_size,lr,checkpoint_pattern,estimated_runtime_per_seed_sec,estimated_disk_mb_per_seed
+A_24h,A,24,4,597,37,560,1030,43,987,1107,35,1072,691,25,666,128,0,False,False,"[0, 1, 2, 3, 4]",15,32,0.0003,runs/A_24h/seed{k}/,75,1.5
+B_24h,B,24,4,597,37,560,1030,43,987,1107,35,1072,691,25,666,128,64,False,False,"[0, 1, 2, 3, 4]",15,32,0.0003,runs/B_24h/seed{k}/,120,1.5
+C_24h,C,24,4,597,37,560,1030,43,987,1107,35,1072,691,25,666,128,64,True,False,"[0, 1, 2, 3, 4]",15,32,0.0003,runs/C_24h/seed{k}/,125,1.5
+D_24h,D,24,4,597,37,560,1030,43,987,1107,35,1072,691,25,666,128,64,True,True,"[0, 1, 2, 3, 4]",15,32,0.0003,runs/D_24h/seed{k}/,135,1.5
+E_48h,D,48,8,517,37,480,870,39,831,899,30,869,691,25,666,128,64,True,True,"[0, 1, 2, 3, 4]",15,32,0.0003,runs/D_48h/seed{k}/,200,1.5
+E_72h,D,72,12,437,37,400,710,34,676,691,25,666,691,25,666,128,64,True,True,"[0, 1, 2, 3, 4]",15,32,0.0003,runs/D_72h/seed{k}/,270,1.5

@@ -1,0 +1,59 @@
+flare_id,harpnum,flare_time,flare_class,in_manifest_ar,split,matching_windows_count,acquired_windows_count,triggers_positive_sequence,status
+1,362,2011-02-09T01:23:00,M1.9,True,train,4,4,True,Covered
+2,377,2011-02-13T17:28:00,M6.6,True,train,4,4,True,Covered
+3,377,2011-02-14T17:20:00,M2.2,True,train,4,4,True,Covered
+4,377,2011-02-15T01:44:00,X2.2,True,train,4,4,True,Covered
+5,384,2011-02-16T07:35:00,M1.1,True,train,4,4,True,Covered
+6,377,2011-02-16T14:19:00,M1.6,True,train,4,4,True,Covered
+7,377,2011-02-18T09:55:00,M6.6,True,train,4,4,True,Covered
+8,384,2011-02-18T10:23:00,M1.0,True,train,4,4,True,Covered
+9,377,2011-02-18T12:59:00,M1.4,True,train,4,4,True,Covered
+10,384,2011-02-18T14:00:00,M1.0,True,train,4,4,True,Covered
+11,384,2011-02-18T20:56:00,M1.3,True,train,4,4,True,Covered
+12,392,2011-02-24T07:23:00,M3.5,True,train,3,3,True,Covered
+13,393,2011-02-28T12:38:00,M1.1,True,train,4,4,True,Covered
+14,1449,2012-03-02T17:29:00,M3.3,True,val,4,4,True,Covered
+15,1449,2012-03-04T10:29:00,M2.0,True,val,4,4,True,Covered
+16,1449,2012-03-05T02:30:00,X1.1,True,val,4,4,True,Covered
+17,1449,2012-03-05T19:10:00,M2.1,True,val,4,4,True,Covered
+18,1449,2012-03-05T19:27:00,M1.8,True,val,4,4,True,Covered
+19,1449,2012-03-05T22:26:00,M1.3,True,val,4,4,True,Covered
+20,1449,2012-03-06T00:22:00,M1.3,True,val,4,4,True,Covered
+21,1449,2012-03-06T01:36:00,M1.2,True,val,4,4,True,Covered
+22,1449,2012-03-06T04:01:00,M1.0,True,val,4,4,True,Covered
+23,1449,2012-03-06T07:52:00,M1.0,True,val,4,4,True,Covered
+24,1449,2012-03-06T12:23:00,M2.1,True,val,4,4,True,Covered
+25,1449,2012-03-06T21:04:00,M1.3,True,val,4,4,True,Covered
+26,1449,2012-03-06T22:49:00,M1.0,True,val,4,4,True,Covered
+27,1449,2012-03-07T00:02:00,X5.4,True,val,4,4,True,Covered
+28,1449,2012-03-07T01:05:00,X1.3,True,val,4,4,True,Covered
+29,1449,2012-03-09T03:22:00,M6.3,True,val,4,4,True,Covered
+30,1449,2012-03-10T17:15:00,M8.4,True,val,4,4,True,Covered
+31,1449,2012-03-13T17:12:00,M7.9,True,val,4,4,True,Covered
+32,1461,2012-03-14T15:08:00,M2.8,True,val,4,4,True,Covered
+33,1461,2012-03-15T07:23:00,M1.8,True,val,4,4,True,Covered
+34,1464,2012-03-17T20:32:00,M1.3,True,val,4,4,True,Covered
+35,1500,2012-03-23T19:34:00,M1.0,True,val,4,4,True,Covered
+36,3535,2014-01-01T18:40:00,M9.9,True,test,4,4,True,Covered
+37,3563,2014-01-02T02:24:00,M1.7,True,test,4,4,True,Covered
+38,3563,2014-01-02T22:12:00,M1.2,True,test,4,4,True,Covered
+39,3563,2014-01-03T12:41:00,M1.0,True,test,4,4,True,Covered
+40,3563,2014-01-03T21:09:00,M1.1,True,test,4,4,True,Covered
+41,3563,2014-01-04T10:16:00,M1.3,True,test,4,4,True,Covered
+42,3563,2014-01-04T18:47:00,M4.0,True,test,4,4,True,Covered
+43,3563,2014-01-04T19:05:00,M4.0,True,test,4,4,True,Covered
+44,3535,2014-01-04T22:09:00,M2.0,True,test,4,4,True,Covered
+45,3535,2014-01-04T22:12:00,M1.9,True,test,4,4,True,Covered
+46,3580,2014-01-07T03:49:00,M1.0,True,test,4,4,True,Covered
+47,3563,2014-01-07T10:07:00,M7.2,True,test,4,4,True,Covered
+48,3563,2014-01-07T18:04:00,X1.2,True,test,4,4,True,Covered
+49,3587,2014-01-08T03:39:00,M3.6,True,test,3,3,True,Covered
+50,3563,2014-01-13T21:48:00,M1.3,True,test,4,4,True,Covered
+51,3686,2014-01-27T22:05:00,M4.9,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686
+52,3686,2014-01-28T04:02:00,M1.5,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686
+53,3686,2014-01-28T07:25:00,M3.6,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686
+54,3686,2014-01-28T11:34:00,M1.4,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686
+55,3686,2014-01-28T12:33:00,M1.3,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686
+56,3686,2014-01-28T15:24:00,M3.5,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686
+57,3686,2014-01-28T19:00:00,M4.9,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686
+58,3686,2014-01-28T22:04:00,M2.6,False,Excluded (Non-Manifest),0,0,False,Excluded: AR 3686

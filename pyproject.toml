@@ -1,57 +1,24 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
-name = "solarflare"
+name = "flare"
 version = "0.1.0"
-description = "Solar active region flare forecasting prototype"
+description = "CNN-BiLSTM Solar Flare Prediction Pipeline"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "numpy",
-    "pandas",
-    "pyarrow",
-    "scikit-learn",
-    "xgboost",
-    "torch",
-    "torchvision",
-    "sunpy",
-    "drms",
-    "astropy",
-    "fastapi",
-    "uvicorn",
-    "pydantic>=2.0",
-    "streamlit",
-    "plotly",
-    "pyyaml",
-    "tqdm",
-    "captum",
-    "shap",
-    "mlflow",
-    "python-dotenv",
-    "requests",
+    "torch>=2.0.0",
+    "drms>=0.7.0",
+    "sunpy>=5.0.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "scikit-learn>=1.2.0",
+    "pyyaml>=6.0",
+    "pytest>=7.0.0",
 ]
-
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.0",
-    "pytest-cov",
-    "ruff>=0.1.0",
-    "httpx",
-]
-
-[tool.hatch.build.targets.wheel]
-packages = ["src/solarflare"]
-
-[tool.ruff]
-line-length = 100
-target-version = "py311"
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "W"]
-ignore = ["E501"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
-pythonpath = ["src"]
