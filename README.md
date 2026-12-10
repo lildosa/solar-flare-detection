@@ -4,11 +4,10 @@
 ### CNN-BiLSTM Based Solar Flare Prediction Using Solar Images and Magnetic Data
 
 [![Tests](https://img.shields.io/badge/tests-60%20passed-2ea44f?style=for-the-badge&logo=pytest&logoColor=white)](#)
-[![Paper](https://img.shields.io/badge/paper-IEEE%20Conference-00629B?style=for-the-badge&logo=ieee&logoColor=white)](submission/phase13_manuscript.pdf)
 [![Data](https://img.shields.io/badge/NASA%20SDO%2FHMI-Real%20Magnetograms-FC3D21?style=for-the-badge&logo=nasa&logoColor=white)](#)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](#)
 
-*A leakage-free deep learning pipeline combining **NASA SDO/HMI magnetogram sequences**, **18 physical SHARP magnetic parameters**, and **Polarity Inversion Line (PIL) spatial attention** — packaged as an IEEE conference paper.*
+*A leakage-free deep learning pipeline combining **NASA SDO/HMI magnetogram sequences**, **18 physical SHARP magnetic parameters**, and **Polarity Inversion Line (PIL) spatial attention**.*
 
 </div>
 
@@ -133,9 +132,3 @@ python -m flare report
 pytest
 ```
 Includes **60 automated tests** covering confusion-matrix metrics, temporal windowing, FITS integrity, and strict active-region leakage checks.
-
----
-
-## 📄 IEEE Manuscript
-
-The full 5-page IEEE conference paper is available at [`submission/phase13_manuscript.pdf`](submission/phase13_manuscript.pdf), with LaTeX source in [`submission/manuscript_ieee.tex`](submission/manuscript_ieee.tex) and publication figures in [`submission/figures/`](submission/figures/).
