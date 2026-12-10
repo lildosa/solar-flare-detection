@@ -1,15 +1,14 @@
 <div align="center">
 
-# ☀️ Solar Flare Detection
-### Physics-Informed CNN-BiLSTM for 24-Hour M/X-Class Solar Flare Prediction
+# Solar Flare Detection
+### CNN-BiLSTM Based Solar Flare Prediction Using Solar Images and Magnetic Data
 
 [![Tests](https://img.shields.io/badge/tests-60%20passed-2ea44f?style=for-the-badge&logo=pytest&logoColor=white)](#)
 [![Paper](https://img.shields.io/badge/paper-IEEE%20Conference-00629B?style=for-the-badge&logo=ieee&logoColor=white)](submission/phase13_manuscript.pdf)
 [![Data](https://img.shields.io/badge/NASA%20SDO%2FHMI-Real%20Magnetograms-FC3D21?style=for-the-badge&logo=nasa&logoColor=white)](#)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](#-interactive-dashboard)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](#)
 
-*A leakage-free deep learning pipeline combining **NASA SDO/HMI magnetogram sequences**, **18 physical SHARP magnetic parameters**, and **Polarity Inversion Line (PIL) spatial attention** — complete with an interactive Streamlit dashboard and IEEE manuscript.*
+*A leakage-free deep learning pipeline combining **NASA SDO/HMI magnetogram sequences**, **18 physical SHARP magnetic parameters**, and **Polarity Inversion Line (PIL) spatial attention** — packaged as an IEEE conference paper.*
 
 </div>
 
@@ -124,15 +123,6 @@ python -m flare build --config configs/D.yaml
 python -m flare train --config configs/D.yaml --seed 0
 python -m flare eval --run runs/D_24h/seed0
 python -m flare report
-```
-
----
-
-## 🖥️ Interactive Dashboard
-
-Launch the Streamlit app for live magnetogram inspection, inference, and model validation:
-```bash
-streamlit run app/streamlit_app.py
 ```
 
 ---
