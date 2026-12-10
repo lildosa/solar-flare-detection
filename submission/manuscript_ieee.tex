@@ -17,7 +17,7 @@
 
 \begin{document}
 
-\title{CNN-BiLSTM Solar Flare Prediction Using Spatio-Temporal Magnetogram Sequences and Physical Magnetic Features}
+\title{CNN-BiLSTM Solar Flare Prediction Using Spatio-Temporal Magnetogram Sequences and Physical Magnetic Features: A Controlled Pilot Ablation Study}
 
 \author{\IEEEauthorblockN{Anonymous Authors}
 \IEEEauthorblockA{\textit{Paper prepared for IEEE Conference Submission}}
@@ -26,68 +26,67 @@
 \maketitle
 
 \begin{abstract}
-Solar flares are sudden, energetic releases of magnetic energy in the solar corona that can severely disrupt terrestrial radio communications, satellite operations, and electrical grids. Operational flare forecasting requires anticipating whether an active region will produce a major flare ($M$- or $X$-class) within a specified future operational horizon (e.g., 24 hours). While deep learning methods have increasingly been applied to full-disk and active-region magnetograms, prevailing benchmarks often evaluate static magnetograms, overlook temporal dynamics, or utilize evaluation splits with subtle temporal and spatial leakage. In this study, we present a rigorous, leakage-free empirical investigation of a hybrid deep learning architecture that integrates a 4-block Convolutional Neural Network (CNN) with a Bidirectional Long Short-Term Memory (BiLSTM) network, physical Space-weather HMI Active Region Patches (SHARP) summary parameters, and Polarity Inversion Line (PIL) spatial attention. Evaluated across 30 independent training runs encompassing 6 distinct architectural configurations and 5 random seeds, the pipeline enforces strict active-region disjoint and chronological splits on authentic Solar Dynamics Observatory (SDO) Helioseismic and Magnetic Imager (HMI) Level-1.5 line-of-sight magnetograms. Across the 1,107-sample eligible test partition, incorporating temporal sequence modeling via BiLSTM increases precision-recall AUC (PR-AUC) from $0.255 \pm 0.039$ to $0.333 \pm 0.064$ (unadjusted $p = 0.0452$) and reduces the false positive rate from $20.7\%$ to $13.8\%$. Multimodal fusion of 18 physical SHARP magnetic parameters further elevates PR-AUC to $0.454 \pm 0.039$ ($p = 0.0454$). In contrast, while mean True Skill Statistic (TSS) increases from $0.588$ to $0.659$, paired statistical hypothesis testing reveals that TSS improvements do not achieve statistical significance ($\alpha = 0.05$). On a controlled 691-sample anchor test set, a 24-hour observation history achieves superior skill ($\text{TSS} = 0.602 \pm 0.025$) compared to 48-hour ($\text{TSS} = 0.538 \pm 0.047$) and 72-hour histories ($\text{TSS} = 0.585 \pm 0.097$). Finally, an independent audit demonstrates that 60\% of all positive test events originate from a single flaring active region (HARP 3563) and that consecutive 6-hour observations share 75\% of their forecast window, underscoring the dominant role of active-region clustering and temporal autocorrelation in empirical flare forecasting.
+Solar flares are sudden, energetic releases of magnetic energy in the solar corona that can severely disrupt terrestrial radio communications, satellite operations, and electrical grids. Operational flare forecasting requires anticipating whether an active region will produce a major flare ($M$- or $X$-class) within a specified future operational horizon (e.g., 24 hours). While deep learning methods have increasingly been applied to full-disk and active-region magnetograms, prevailing benchmarks often evaluate static magnetograms, overlook temporal dynamics, or utilize evaluation splits with subtle temporal and spatial leakage. In this study, we present a controlled, leakage-free pilot ablation study of a hybrid deep learning architecture that integrates a 4-block Convolutional Neural Network (CNN) with a Bidirectional Long Short-Term Memory (BiLSTM) network, 18 physical Space-weather HMI Active Region Patches (SHARP) summary parameters, and an algorithmic Polarity Inversion Line (PIL) spatial prior. Because this investigation is conducted on a small-scale pilot dataset consisting of one month per split (Feb 2011 training, 20 ARs, 37 flares; Mar 2012 validation, 40 ARs, 43 flares; Jan 2014 testing, 42 ARs, 35 full test flares, 25 common anchor flares), our findings are framed as preliminary and hypothesis-generating. Evaluated across 30 independent training runs (6 configurations $\times$ 5 seeds) on authentic Solar Dynamics Observatory (SDO) Helioseismic and Magnetic Imager (HMI) Level-1.5 line-of-sight magnetograms, incorporating temporal sequence modeling via BiLSTM increases precision-recall AUC (PR-AUC) from $0.255 \pm 0.039$ to $0.333 \pm 0.064$ (unadjusted paired $t$-test $p = 0.0452$; Wilcoxon $p = 0.0625$), while multimodal fusion of 18 physical SHARP magnetic parameters further elevates PR-AUC to $0.454 \pm 0.039$ ($p = 0.0454$). However, True Skill Statistic (TSS) improvements do not achieve statistical significance, and standard tabular baselines trained on SHARP parameters alone (Linear SVM $\text{PR-AUC} = 0.424$; Logistic Regression $\text{TSS} = 0.544$, $\text{ROC-AUC} = 0.917$; Random Forest $\text{TSS} = 0.561$) capture the predominant share of predictive capacity, indicating that the raw 2D magnetogram sequence branch provides only modest incremental utility. An active-region cluster bootstrap demonstrates that seed-based confidence intervals reflect only optimization noise, whereas region-level sampling uncertainty spans $[-0.10, 0.88]$ for TSS. Furthermore, 60\% of positive test events originate from a single flaring active region (HARP 3563) and consecutive 6-hour observations share 75\% of their forecast window, underscoring the dominant role of active-region clustering and temporal autocorrelation in empirical space-weather forecasting.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Solar flares, space weather forecasting, convolutional neural networks, bidirectional LSTM, multimodal fusion, SDO/HMI, SHARP parameters, polarity inversion line, empirical benchmarking.
+Solar flares, space weather forecasting, convolutional neural networks, bidirectional LSTM, multimodal fusion, SDO/HMI, SHARP parameters, polarity inversion line, pilot ablation study.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Solar flares represent explosive magnetic reconnection phenomena in the solar atmosphere that release up to $10^{32}$ ergs of energy across the electromagnetic spectrum within minutes to hours \cite{pesnell2012, scherrer2012}. Extreme ultraviolet (EUV) and soft X-ray radiation emitted during major solar flares---classified by the National Oceanic and Atmospheric Administration (NOAA) Geostationary Operational Environmental Satellites (GOES) as $M$-class ($\ge 10^{-5}\text{ W m}^{-2}$) and $X$-class ($\ge 10^{-4}\text{ W m}^{-2}$)---ionize the sunlit terrestrial upper atmosphere, causing severe high-frequency (HF) radio blackouts, satellite ephemeris degradation, and geomagnetically induced currents (GICs) \cite{hoeksema2014, garcia1994}. Consequently, accurate and timely 24-hour operational solar flare forecasting is essential for civil and defense infrastructure protection.
+Solar flares represent explosive magnetic reconnection phenomena in the solar atmosphere that release up to $10^{32}$ ergs of energy across the electromagnetic spectrum within minutes to hours \cite{pesnell2012, scherrer2012}. Extreme ultraviolet (EUV) and soft X-ray radiation emitted during major solar flares---classified by the National Oceanic and Atmospheric Administration (NOAA) Space Weather Prediction Center (SWPC) using Geostationary Operational Environmental Satellites (GOES) as $M$-class ($\ge 10^{-5}\text{ W m}^{-2}$) and $X$-class ($\ge 10^{-4}\text{ W m}^{-2}$)---ionize the sunlit terrestrial upper atmosphere, causing high-frequency (HF) radio blackouts, satellite ephemeris degradation, and geomagnetically induced currents (GICs) \cite{noaa_swpc2010}. Consequently, accurate and timely 24-hour operational solar flare forecasting is essential for civil and defense infrastructure protection.
 
-Historically, flare forecasting relied on human expert interpretation of sunspot classifications (e.g., McIntosh and Mount Wilson schemes) combined with empirical Poisson statistics \cite{leka2007, bloomfield2012}. The deployment of the Helioseismic and Magnetic Imager (HMI) aboard the Solar Dynamics Observatory (SDO) in 2010 revolutionized space weather research by providing continuous, full-disk vector magnetograms at 12-minute cadence and $0.5''$ spatial resolution \cite{pesnell2012, scherrer2012}. To synthesize these massive spatial arrays, the HMI pipeline generates Space-weather HMI Active Region Patches (SHARP), extracting active-region bounding cutouts alongside 18 global summary magnetic parameters measuring total unsigned flux, magnetic shear, current helicity, and free magnetic energy \cite{hoeksema2014, bobra2014}.
+Historically, flare forecasting relied on human expert interpretation of sunspot classifications (e.g., McIntosh and Mount Wilson schemes) combined with empirical Poisson statistics \cite{leka2007, bloomfield2012}. The deployment of the Helioseismic and Magnetic Imager (HMI) aboard the Solar Dynamics Observatory (SDO) in 2010 advanced space weather research by providing continuous, full-disk vector magnetograms at 12-minute cadence and $0.5''$ spatial resolution \cite{pesnell2012, scherrer2012, hoeksema2014}. To synthesize these massive spatial arrays, the HMI pipeline generates Space-weather HMI Active Region Patches (SHARP), extracting active-region bounding cutouts alongside 18 global summary magnetic parameters measuring total unsigned flux, magnetic shear, current helicity, and free magnetic energy \cite{bobra2014}.
 
-In an influential benchmark, Bobra and Couvidat \cite{bobra2015} demonstrated that machine learning algorithms (specifically Support Vector Machines) trained on SHARP magnetic parameters could predict $M$- and $X$-class flares with high skill. Subsequent research has expanded machine learning applications to multi-layer perceptrons, Convolutional Neural Networks (CNNs), and recurrent architectures \cite{nishizuka2017, nishizuka2018, huang2018, chen2019, liu2019, wang2020}. However, the flare forecasting literature faces several persistent methodological challenges:
+In an influential study, Bobra and Couvidat \cite{bobra2015} demonstrated that machine learning algorithms (specifically Support Vector Machines) trained on SHARP magnetic parameters could predict $M$- and $X$-class flares with notable skill. Subsequent research expanded machine learning applications to multi-layer perceptrons, Convolutional Neural Networks (CNNs), and recurrent architectures \cite{nishizuka2017, nishizuka2018, huang2018, chen2019, liu2019}. However, the flare forecasting literature faces several persistent methodological challenges:
 \begin{enumerate}
     \item \textbf{Static vs. Temporal Modeling:} Many vision-based models classify single static magnetogram snapshots taken immediately prior to the forecast window, ignoring the temporal rates of magnetic flux emergence, shear evolution, and polarity separation that physically trigger reconnection \cite{huang2018, chen2019}.
-    \item \textbf{Information Leakage:} A significant fraction of published studies partition datasets randomly across observations. Because active regions persist for days to weeks, random splits place consecutive 12-minute or hourly frames from the same active region into both training and test sets, yielding artificially inflated skill scores due to spatial and temporal leakage \cite{barnes2016, wang2020}.
+    \item \textbf{Information Leakage:} A substantial fraction of published studies partition datasets randomly across observations. Because active regions persist for days to weeks, random splits place consecutive 12-minute or hourly frames from the same active region into both training and test sets, yielding artificially inflated skill scores due to spatial and temporal leakage \cite{barnes2016}.
     \item \textbf{Flawed Common-Subset Comparisons:} Studies comparing varying observation history lengths (e.g., 24h vs. 48h vs. 72h) often evaluate each model on whatever samples remain eligible for that duration, conflating sequence length with differing sample populations.
-    \item \textbf{Overstated Statistical Significance:} Flare occurrences are rare ($\sim 3\%$ prevalence), and active regions cluster flare eruptions. Standard machine learning evaluations frequently treat test samples as independent and identically distributed ($i.i.d.$), overlooking extreme temporal overlap and region-level clustering \cite{leka2007, barnes2016}.
+    \item \textbf{Overstated Statistical Significance:} Major flare occurrences are rare ($\sim 3\%$ prevalence), and active regions cluster flare eruptions. Standard machine learning evaluations frequently treat test samples as independent and identically distributed ($i.i.d.$), overlooking extreme temporal overlap and region-level clustering \cite{leka2007, barnes2016}.
 \end{enumerate}
 
-To resolve these ambiguities, this paper presents an end-to-end, scientifically controlled investigation of a hybrid CNN-BiLSTM flare prediction system evaluated across 30 independent experimental runs (6 distinct configurations $\times$ 5 seeds). The contributions of this work are fourfold:
+To investigate these questions within a controlled setting, this paper presents an end-to-end, scientifically audited pilot ablation study of a hybrid CNN-BiLSTM flare prediction system evaluated across 30 independent experimental runs (6 distinct configurations $\times$ 5 seeds) alongside tabular physical baselines. We explicitly emphasize that this is a limited-resource pilot study based on one-month observation windows per partition, rather than a broad state-of-the-art claim. The contributions of this work are fourfold:
 \begin{itemize}
-    \item We formulate an integrated deep learning architecture combining a 4-block CNN encoder with a Bidirectional LSTM (BiLSTM), physical SHARP feature fusion, and Polarity Inversion Line (PIL) spatial attention.
-    \item We enforce strict active-region disjoint and chronological splitting across Solar Cycle 24, evaluating models on authentic SDO/HMI Level-1.5 magnetograms ($B_r$) with zero synthetic interpolation or data fabrication.
-    \item We conduct a controlled history-window comparison (24h vs. 48h vs. 72h) on an identical 691-sample anchor test subset, isolating the true effect of observation history length.
-    \item We provide an unsparing statistical audit assessing paired hypothesis tests, multiple-comparison corrections, active-region clustering, and forecast-window autocorrelation.
+    \item We formulate an integrated deep learning architecture combining a 4-block CNN encoder with a Bidirectional LSTM (BiLSTM), physical SHARP feature fusion, and an algorithmic Polarity Inversion Line (PIL) spatial prior.
+    \item We enforce strict active-region disjoint and chronological splitting across Solar Cycle 24, evaluating models on authentic SDO/HMI Level-1.5 line-of-sight magnetograms ($B_r$) with zero synthetic interpolation or data fabrication.
+    \item We establish direct comparisons against tabular SHARP baselines (Logistic Regression, Linear SVM, RBF SVM, Random Forest, Persistence, Climatology), critically assessing the marginal value of the raw 2D magnetogram sequence branch.
+    \item We provide an unsparing statistical uncertainty audit using active-region cluster bootstrapping, demonstrating that seed-based confidence intervals severely underestimate domain sampling variance driven by region clustering and forecast-window autocorrelation.
 \end{itemize}
 
 \section{Related Work}
 
 \subsection{Machine Learning from Physical SHARP Parameters}
-Following the release of the SDO/HMI SHARP data product \cite{hoeksema2014, bobra2014}, Bobra and Couvidat \cite{bobra2015} trained Support Vector Machines (SVMs) on 18 summary parameters, reporting True Skill Statistics (TSS) exceeding $0.75$. Barnes et al. \cite{barnes2016} subsequently conducted a systematic comparison of multiple forecasting methods, concluding that while machine learning algorithms produce competitive probabilistic forecasts, operational skill typically plateaued around $\text{TSS} \approx 0.50 - 0.55$ when evaluated on strictly out-of-sample data. Nishizuka et al. \cite{nishizuka2017, nishizuka2018} developed the operational Deep Flare Net (DeFN) system, combining vector magnetogram parameters with ultraviolet irradiance features from SDO/AIA to achieve robust operational performance.
+Following the release of the SDO/HMI SHARP data product \cite{hoeksema2014, bobra2014}, Bobra and Couvidat \cite{bobra2015} trained Support Vector Machines (SVMs) on 18 summary parameters, reporting True Skill Statistics (TSS) exceeding $0.75$. Barnes et al. \cite{barnes2016} subsequently conducted a systematic comparison of multiple forecasting methods, concluding that while machine learning algorithms produce competitive probabilistic forecasts, operational skill typically plateaued around $\text{TSS} \approx 0.50 - 0.55$ when evaluated on strictly out-of-sample data. Nishizuka et al. \cite{nishizuka2017, nishizuka2018} developed the operational Deep Flare Net (DeFN) system, combining vector magnetogram parameters with ultraviolet irradiance features from SDO/AIA. We note that direct numerical comparisons between published flare models must be interpreted with caution, as differing solar cycle phases, operational cadences, active region sampling criteria, and class definition protocols prevent exact score parity.
 
 \subsection{Convolutional and Recurrent Deep Architectures}
-To bypass handcrafted feature engineering, researchers deployed 2D CNNs directly on magnetogram rasters \cite{huang2018, wang2020}. Huang et al. \cite{huang2018} trained deep CNNs on line-of-sight magnetograms, demonstrating that spatial feature extraction could capture complex active-region geometries. Recognizing that solar flares are dynamic phenomena preceded by continuous photospheric flux emergence, Chen et al. \cite{chen2019} introduced spatio-temporal modeling using CNN-LSTM networks. Liu et al. \cite{liu2019} evaluated sequential LSTM architectures on time series of SHARP parameters, confirming that temporal gradients over 24- to 48-hour windows improve flare detection.
+To explore automated spatial feature extraction, researchers deployed 2D CNNs directly on magnetogram rasters \cite{huang2018}. Huang et al. \cite{huang2018} trained deep CNNs on line-of-sight magnetograms, demonstrating that spatial feature extraction could capture complex active-region geometries. Recognizing that solar flares are dynamic phenomena preceded by continuous photospheric flux emergence, Chen et al. \cite{chen2019} introduced spatio-temporal modeling using CNN-LSTM networks. Liu et al. \cite{liu2019} evaluated sequential LSTM architectures on time series of SHARP parameters, confirming that temporal gradients over 24- to 48-hour windows improve flare detection. In this study, we evaluate a bidirectional LSTM sequence model; systematic comparisons against unidirectional LSTMs and temporal mean-pooling architectures remain open for future work.
 
-\subsection{Physics-Guided Attention and Polarity Inversion Lines}
-Schrijver \cite{schrijver2007} identified that severe flaring activity is intensely concentrated along high-gradient Polarity Inversion Lines (PILs)---narrow boundaries separating strong positive and negative magnetic flux where magnetic shear and electric currents peak. Zheng et al. \cite{zheng2023} incorporated physics-informed spatial attention to guide neural network focus toward localized active-region boundaries. However, systematic ablations isolating the exact statistical contribution of PIL-guided spatial attention in combination with temporal recurrence and physical feature fusion remain scarce.
+\subsection{Physics-Guided Priors and Polarity Inversion Lines}
+Schrijver \cite{schrijver2007} identified that severe flaring activity is intensely concentrated along high-gradient Polarity Inversion Lines (PILs)---narrow boundaries separating strong positive and negative magnetic flux where magnetic shear and electric currents peak. Drawing on spatial attention concepts from computer vision \cite{woo2018}, spatial priors can be formulated to highlight localized active-region boundaries. However, systematic ablations isolating the exact statistical contribution of algorithmic PIL-guided spatial priors in combination with temporal recurrence and physical feature fusion remain limited.
 
 \section{Dataset and Data Preprocessing}
 
 \subsection{Data Acquisition and Active-Region Tracking}
-Observational magnetograms were acquired from the SDO/HMI Level-1.5 \texttt{hmi.sharp\_cea\_720s} data series, which provides cylindrical equal-area (CEA) projected magnetograms of active regions at a 720-second cadence \cite{scherrer2012, hoeksema2014}. We focus on the radial magnetic field component ($B_r$), which represents the outward physical magnetic flux perpendicular to the solar photosphere. To balance computational tractability with physical dynamic capture, observations are sampled at a \textbf{6-hour cadence} ($\Delta t = 6$h; 00:00, 06:00, 12:00, 18:00 UTC).
-Across the three observation epochs, exactly 3,070 observational frames were acquired across 102 distinct active regions (reconciling with the initial planned scope of 3,003 observations). Crucially, this raw acquisition count of 3,070 observations must not be conflated with the count of eligible sequence samples, which depends on history length and boundary conditions.
+Observational magnetograms were acquired from the SDO/HMI Level-1.5 \texttt{hmi.sharp\_cea\_720s} data series, which provides cylindrical equal-area (CEA) projected magnetograms of active regions at a 720-second cadence \cite{scherrer2012, hoeksema2014}. We focus on the radial magnetic field component ($B_r$), representing outward physical magnetic flux perpendicular to the solar photosphere. To balance computational tractability with physical dynamic capture, observations are sampled at a \textbf{6-hour cadence} ($\Delta t = 6$h; 00:00, 06:00, 12:00, 18:00 UTC).
+Active regions were selected based on the availability of complete CEA vector magnetic field data from SDO/HMI appearing within the designated observation epochs. Across the three observation epochs, exactly 3,070 observational frames were acquired across 102 distinct active regions.
 
-\subsection{GOES Solar Flare Labeling and Event Reconciliation}
-Binary classification labels $y \in \{0, 1\}$ are assigned by cross-referencing active-region timestamps against the NOAA Space Weather Prediction Center (SWPC) GOES X-ray flare event catalog \cite{garcia1994}. For an observation anchored at forecast issue time $t$, the label is defined as:
+\subsection{Forecast Horizon and GOES Flare Labeling}
+Binary classification labels $y \in \{0, 1\}$ are assigned by cross-referencing active-region timestamps against the NOAA SWPC GOES X-ray flare event catalog \cite{noaa_swpc2010}. For an observation anchored at forecast issue time $t$, the label is defined as:
 \begin{equation}
 y = \begin{cases} 1, & \text{if at least one } M\text{- or } X\text{-class flare occurs in } (t, t + 24\text{h}] \\ 0, & \text{otherwise} \end{cases}
 \end{equation}
-Flares of class $C$, $B$, or $A$ are categorized as non-flaring ($y=0$), focusing the binary objective strictly on severe space-weather events.
-Cross-referencing the NOAA catalog reveals 58 physical flare events within the observation epochs. Of these, 8 flares occurred in active region HARP 3686, which is outside the active region manifest, yielding 50 manifest physical flares. For complete 72-hour histories ($T=12$), exactly 42 physical flares are represented, as 8 events occur within the initial 72 hours of active-region disk appearance before 12 consecutive 6-hour frames have accumulated; because synthetic zero-padding is strictly forbidden to preserve physical realism, these 8 events cannot form 72-hour sequences.
+Flares of class $C$, $B$, or $A$ are categorized as non-flaring ($y=0$), focusing the binary objective strictly on severe space-weather events. Sequence lengths $T = 4, 8, 12$ frames at 6-hour cadence correspond to historical spans of 18h ($[t-18\text{h}, t]$), 42h ($[t-42\text{h}, t]$), and 66h ($[t-66\text{h}, t]$) ending at issue time $t$. To avoid label pollution, no future frames ($>t$) enter the model.
 
 \subsection{Leakage-Free Active-Region Disjoint Splits}
-To guarantee complete isolation and prevent spatial or temporal leakage, the dataset is partitioned chronologically across three distinct epochs of Solar Cycle 24, enforcing zero active-region overlap ($\text{HARP}_{\text{train}} \cap \text{HARP}_{\text{val}} \cap \text{HARP}_{\text{test}} = \emptyset$):
+To guarantee complete isolation and prevent spatial or temporal leakage, the dataset is partitioned chronologically across three distinct one-month epochs of Solar Cycle 24, enforcing zero active-region overlap ($\text{HARP}_{\text{train}} \cap \text{HARP}_{\text{val}} \cap \text{HARP}_{\text{test}} = \emptyset$):
 \begin{itemize}
     \item \textbf{Training Set (Feb 2011):} 20 active regions (HARP 355 to 394). For 24h history ($T=4$), contains 597 sequences (37 flare, 560 non-flare; 6.20\% prevalence).
     \item \textbf{Validation Set (Mar 2012):} 40 active regions (HARP 1422 to 1510). For 24h history, contains 1,030 sequences (43 flare, 987 non-flare; 4.17\% prevalence).
     \item \textbf{Testing Set (Jan 2014):} 42 active regions (HARP 3535 to 3685). For 24h history, contains 1,107 sequences (35 flare, 1,072 non-flare; 3.16\% prevalence).
     \item \textbf{Common Anchor Test Subset:} Exactly 691 sequences that possess complete 72-hour observation histories (25 flare, 666 non-flare; 3.62\% prevalence).
 \end{itemize}
-Split statistics across all durations are detailed in Table~\ref{tab:splits}.
+Split statistics across all durations are detailed in Table~\ref{tab:splits}. We explicitly state that in the common anchor test set, 15 out of 25 flaring samples (60.0\%) originate from a single flaring active region: HARP 3563.
 
 \begin{table*}[t]
 \centering
@@ -97,17 +96,17 @@ Split statistics across all durations are detailed in Table~\ref{tab:splits}.
 \toprule
 Partition & Date Range & HARP IDs & ARs & History ($T$) & Total Samples & Non-Flare ($y=0$) & Flare ($y=1$) & Prevalence \\
 \midrule
-Training (24h) & 2011-02-01 to 2011-02-28 & 355--394 & 20 & 4 frames (24h) & 597 & 560 & 37 & 6.20\% \\
-Training (48h) & 2011-02-02 to 2011-02-28 & 355--394 & 20 & 8 frames (48h) & 517 & 480 & 37 & 7.16\% \\
-Training (72h) & 2011-02-03 to 2011-02-28 & 355--394 & 20 & 12 frames (72h) & 437 & 400 & 37 & 8.47\% \\
+Training (24h) & 2011-02-01 to 2011-02-28 & 355--394 & 20 & 4 frames (18h span) & 597 & 560 & 37 & 6.20\% \\
+Training (48h) & 2011-02-02 to 2011-02-28 & 355--394 & 20 & 8 frames (42h span) & 517 & 480 & 37 & 7.16\% \\
+Training (72h) & 2011-02-03 to 2011-02-28 & 355--394 & 20 & 12 frames (66h span) & 437 & 400 & 37 & 8.47\% \\
 \midrule
-Validation (24h) & 2012-03-01 to 2012-03-28 & 1422--1510 & 40 & 4 frames (24h) & 1,030 & 987 & 43 & 4.17\% \\
-Validation (48h) & 2012-03-02 to 2012-03-28 & 1422--1510 & 40 & 8 frames (48h) & 870 & 831 & 39 & 4.48\% \\
-Validation (72h) & 2012-03-03 to 2012-03-28 & 1422--1510 & 40 & 12 frames (72h) & 710 & 676 & 34 & 4.79\% \\
+Validation (24h) & 2012-03-01 to 2012-03-28 & 1422--1510 & 40 & 4 frames (18h span) & 1,030 & 987 & 43 & 4.17\% \\
+Validation (48h) & 2012-03-02 to 2012-03-28 & 1422--1510 & 40 & 8 frames (42h span) & 870 & 831 & 39 & 4.48\% \\
+Validation (72h) & 2012-03-03 to 2012-03-28 & 1422--1510 & 40 & 12 frames (66h span) & 710 & 676 & 34 & 4.79\% \\
 \midrule
-Full Test (24h) & 2014-01-01 to 2014-01-28 & 3535--3685 & 42 & 4 frames (24h) & 1,107 & 1,072 & 35 & 3.16\% \\
-Full Test (48h) & 2014-01-02 to 2014-01-28 & 3535--3685 & 42 & 8 frames (48h) & 899 & 869 & 30 & 3.34\% \\
-Full Test (72h) & 2014-01-03 to 2014-01-28 & 3535--3685 & 42 & 12 frames (72h) & 691 & 666 & 25 & 3.62\% \\
+Full Test (24h) & 2014-01-01 to 2014-01-28 & 3535--3685 & 42 & 4 frames (18h span) & 1,107 & 1,072 & 35 & 3.16\% \\
+Full Test (48h) & 2014-01-02 to 2014-01-28 & 3535--3685 & 42 & 8 frames (42h span) & 899 & 869 & 30 & 3.34\% \\
+Full Test (72h) & 2014-01-03 to 2014-01-28 & 3535--3685 & 42 & 12 frames (66h span) & 691 & 666 & 25 & 3.62\% \\
 \midrule
 \textbf{Common Anchor Test} & 2014-01-03 to 2014-01-28 & 3535--3685 & 42 & Sliced per window & 691 & 666 & 25 & 3.62\% \\
 \bottomrule
@@ -115,22 +114,22 @@ Full Test (72h) & 2014-01-03 to 2014-01-28 & 3535--3685 & 42 & 12 frames (72h) &
 \end{table*}
 
 \subsection{Image Resampling and Normalization}
-Full-resolution active region cutouts are resized to a uniform spatial resolution of $64 \times 64$ pixels using area-weighted local pooling to preserve gross magnetic flux density. Pixel values are normalized via linear scaling:
+Active region cutouts are resized to a uniform spatial resolution of $64 \times 64$ pixels using area-weighted local pooling. Pixel values are normalized via linear scaling:
 \begin{equation}
 \tilde{B}_r = \text{clip}\left(\frac{B_r}{1000.0}, \; -2.0, \; 2.0\right) \in [-2.0, +2.0]
 \end{equation}
-Only $0.0149\%$ of active-region pixels exceed $\pm 2000$ Gauss, ensuring that flux structures across $99.985\%$ of the active region remain unclipped.
+Only $0.0149\%$ of active-region pixels exceed $\pm 2000$ Gauss. Binary validity masks provided by the HMI pipeline were utilized strictly during data preprocessing to audit pixel integrity and verify boundary completeness, rather than ingested as an auxiliary model channel.
 
-\section{Proposed CNN-BiLSTM Architecture}
+\section{Deep Model Architecture}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/phase12/fig1_overall_architecture.png}
-\caption{End-to-end CNN-BiLSTM solar flare prediction pipeline integrating 4-block CNN feature encoding, bidirectional LSTM sequence modeling, 18-parameter SHARP physical feature fusion, and PIL spatial attention.}
+\caption{End-to-end CNN-BiLSTM solar flare prediction pipeline integrating 4-block CNN feature encoding, bidirectional LSTM sequence modeling, 18-parameter SHARP physical feature fusion, and algorithmic PIL spatial prior.}
 \label{fig:architecture}
 \end{figure*}
 
-The end-to-end forecasting pipeline, illustrated in Fig.~\ref{fig:architecture}, processes sequential magnetograms, physical magnetic parameters, and spatial attention masks through four modular stages.
+The forecasting pipeline, illustrated in Fig.~\ref{fig:architecture}, processes sequential magnetograms, physical magnetic parameters, and spatial attention masks through four modular stages.
 
 \subsection{Frame-Level 4-Block CNN Encoder}
 Each magnetogram frame $\mathbf{X}_i \in \mathbb{R}^{1 \times 64 \times 64}$ ($i = 0, \dots, T-1$) is independently processed by a weight-shared 4-block 2D convolutional encoder \cite{lecun1998}:
@@ -163,7 +162,7 @@ As illustrated in Fig.~\ref{fig:temporal}, terminal temporal representation extr
 \end{figure}
 
 \section{Multimodal SHARP Feature Fusion}
-While deep convolutional features capture spatial morphology, physical magnetic parameters aggregate volumetric magnetic field integrals across the entire 3D active region. We incorporate the 18 physical SHARP parameters extracted at terminal forecast time $t$ \cite{bobra2014}.
+While convolutional features capture 2D spatial morphology, physical magnetic parameters aggregate volumetric integrals across the entire active region. We incorporate the 18 physical SHARP parameters extracted at terminal forecast time $t$ \cite{bobra2014}.
 As depicted in Fig.~\ref{fig:sharp}, these parameters $\mathbf{s} \in \mathbb{R}^{18}$ are standardized using sample means and standard deviations computed strictly on the training partition:
 \begin{equation}
 \hat{\mathbf{s}} = \frac{\mathbf{s} - \boldsymbol{\mu}_{\text{train}}}{\boldsymbol{\sigma}_{\text{train}} + \epsilon}
@@ -183,86 +182,109 @@ The standardized vector is linearly projected and fused with the sequential imag
 \label{fig:sharp}
 \end{figure}
 
-\section{PIL-Guided Spatial Attention}
-Binary PIL masks $\mathbf{M}_{\text{PIL}} \in \{0, 1\}^{64 \times 64}$ are derived from the Level-1.5 magnetogram by thresholding high-field positive and negative regions ($B_r \ge +150$G, $B_r \le -150$G) and computing morphological dilation intersections \cite{schrijver2007}. Drawing on spatial attention concepts from computer vision \cite{woo2018}, and as illustrated in Fig.~\ref{fig:pil}, the mask is downsampled to match Block 4 ($4 \times 4$) and passed through a gating network:
+\section{Algorithmic PIL Spatial Prior}
+Morphological PIL spatial masks $\mathbf{M}_{\text{PIL}} \in [0, 1]^{64 \times 64}$ are derived from the Level-1.5 magnetogram by thresholding high-field positive and negative regions ($B_r \ge +150$G, $B_r \le -150$G) and computing morphological dilation intersections \cite{schrijver2007}. As illustrated in Fig.~\ref{fig:pil}, the continuous spatial prior is downsampled to match Block 4 ($4 \times 4$) and passed through a convolutional gating layer:
 \begin{equation}
 \boldsymbol{\alpha} = \sigma\left( \text{Conv2d}(\mathbf{M}_{\text{PIL}}, 3 \times 3) \right) \in [0, 1]^{128 \times 4 \times 4}
 \end{equation}
 \begin{equation}
 \mathbf{F}_{\text{mod}} = \mathbf{F}_4 \odot \boldsymbol{\alpha} + \mathbf{F}_4
 \end{equation}
+We emphasize that $\mathbf{M}_{\text{PIL}}$ is an algorithmic inductive prior derived from magnetogram morphology, rather than learned attention weights.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/phase12/fig4_pil_attention.png}
-\caption{Algorithmic Polarity Inversion Line (PIL) mask extraction from SDO/HMI Level-1.5 $B_r$ magnetogram (HARP 3563). (a) Scaled radial field $B_r$. (b) Binary morphological PIL mask derived from $\pm 150$G thresholds. (c) Spatial overlay of the inductive PIL prior onto the magnetogram. Note: Panels illustrate the algorithmic spatial prior $\mathbf{M}_{\text{PIL}}$, not post-training internal convolutional gating activations $\boldsymbol{\alpha}$.}
+\caption{Algorithmic Polarity Inversion Line (PIL) mask extraction from SDO/HMI Level-1.5 $B_r$ magnetogram for flaring active region HARP 3563. (a) Scaled radial field $B_r$. (b) Continuous algorithmic PIL spatial prior derived from $\pm 150$G morphology. (c) Spatial overlay of the inductive PIL prior onto the magnetogram. Panels illustrate the algorithmic spatial prior $\mathbf{M}_{\text{PIL}}$, not post-training internal convolutional gating activations $\boldsymbol{\alpha}$.}
 \label{fig:pil}
 \end{figure}
 
-\section{Experimental Setup}
+\section{Experimental Setup and Baselines}
 
 \subsection{Architectural Ablation Matrix}
 \begin{itemize}
-    \item \textbf{Variant A (Baseline CNN):} Single static frame ($t$). 257,601 parameters.
-    \item \textbf{Variant B (CNN-BiLSTM):} 4 frames ($T=4$). 356,929 parameters.
+    \item \textbf{Variant A (Baseline CNN):} Static single frame ($T=1$, issue time $t$). 257,601 parameters.
+    \item \textbf{Variant B (CNN-BiLSTM):} 4 frames ($T=4$, 18h history). 356,929 parameters.
     \item \textbf{Variant C (+ SHARP Fusion):} 4 frames with 18 SHARP parameters. 357,569 parameters.
-    \item \textbf{Variant D (+ PIL Attention):} 4 frames with PIL attention and SHARP parameters. 358,849 parameters.
-    \item \textbf{Variants D\_48h \& D\_72h:} Variant D evaluated across 8 frames (48h) and 12 frames (72h).
+    \item \textbf{Variant D (+ PIL Prior):} 4 frames with PIL prior and SHARP parameters. 358,849 parameters.
+    \item \textbf{Variants D\_48h \& D\_72h:} Variant D evaluated across 8 frames (42h span) and 12 frames (66h span).
 \end{itemize}
 
+\subsection{Tabular SHARP and Heuristic Baselines}
+To assess whether complex deep neural networks on 2D magnetograms are justified over simpler models, we train five tabular and heuristic baselines on the exact same splits:
+\begin{enumerate}
+    \item \textbf{Logistic Regression ($C=0.1$):} L2-regularized logistic regression trained on the 18 SHARP features at time $t$.
+    \item \textbf{Linear SVM ($C=0.01$):} Linear Support Vector Classifier with Platt probability calibration.
+    \item \textbf{SVM (RBF, $C=0.1$):} Support Vector Machine with Radial Basis Function kernel and probability calibration.
+    \item \textbf{Random Forest:} Ensemble of 100 decision trees (maximum depth 5) trained on the 18 SHARP features.
+    \item \textbf{Persistence Baseline:} Predicts an $M$/$X$ flare in the next 24h if the active region produced an $M$/$X$ flare in the preceding 24h ($[t-24\text{h}, t]$).
+    \item \textbf{Climatology Baseline:} Predicts constant training set flare prevalence ($p = 37/597 = 0.0620$).
+\end{enumerate}
+All tabular models standardize features using statistics computed strictly on the training partition.
+
 \subsection{Training and Validation Thresholding}
-Models are trained with Weighted Binary Cross-Entropy Loss:
+Deep models are trained with Weighted Binary Cross-Entropy Loss:
 \begin{equation}
 \mathcal{L} = -\frac{1}{N} \sum_{k=1}^N \left[ w \cdot y_k \log(\hat{p}_k) + (1 - y_k) \log(1 - \hat{p}_k) \right]
 \end{equation}
 where $w = N_{\text{neg}} / N_{\text{pos}} = 15.135$ on 24h training. Optimization uses Adam ($\text{lr} = 3 \times 10^{-4}$, batch size 32, 15 epochs).
-The decision threshold $\tau^*$ is optimized over $\tau \in [0.05, 0.95]$ in steps of 0.01 exclusively on the validation set to maximize validation TSS, then frozen and applied to test sets.
+The decision threshold $\tau^*$ for both deep and tabular models is optimized over $\tau \in [0.05, 0.95]$ in steps of 0.01 exclusively on the validation set to maximize validation TSS, then frozen and applied to test sets.
 
 \begin{table*}[t]
 \centering
-\caption{Architectural Ablation Performance on the Full Eligible Test Set (Mean $\pm$ Std across 5 Seeds)}
+\caption{Architectural Ablation and Baseline Performance on Full Eligible Test Set ($N=1,107$, 35 Flares; Mean $\pm$ Std across 5 Seeds or Point Model)}
 \label{tab:ablation}
-\begin{tabular}{lcccccccc}
+\begin{tabular}{lccccccccc}
 \toprule
-Variant & Window ($T$) & TSS & HSS & Recall & Precision & FAR Ratio & FPR (Rate) & PR-AUC \\
+Model / Variant & Input Modality & TSS & HSS & Recall & Precision & FAR Ratio & FPR (Rate) & PR-AUC & ROC-AUC \\
 \midrule
-\textbf{A} (Single-Frame) & 24h (1) & 0.588 $\pm$ 0.055 & 0.160 $\pm$ 0.064 & 0.794 $\pm$ 0.037 & 0.120 $\pm$ 0.041 & 0.880 $\pm$ 0.041 & 0.207 $\pm$ 0.064 & 0.255 $\pm$ 0.039 \\
-\textbf{B} (CNN-BiLSTM) & 24h (4) & 0.634 $\pm$ 0.046 & 0.219 $\pm$ 0.023 & 0.771 $\pm$ 0.067 & 0.157 $\pm$ 0.017 & 0.843 $\pm$ 0.017 & 0.138 $\pm$ 0.027 & 0.333 $\pm$ 0.064 \\
-\textbf{C} (+ SHARP Fusion) & 24h (4) & 0.659 $\pm$ 0.041 & 0.241 $\pm$ 0.047 & 0.789 $\pm$ 0.066 & 0.172 $\pm$ 0.036 & 0.828 $\pm$ 0.036 & 0.130 $\pm$ 0.037 & 0.454 $\pm$ 0.039 \\
-\textbf{D} (+ PIL Attention) & 24h (4) & 0.656 $\pm$ 0.016 & 0.252 $\pm$ 0.105 & 0.789 $\pm$ 0.048 & 0.186 $\pm$ 0.087 & 0.814 $\pm$ 0.087 & 0.133 $\pm$ 0.054 & 0.451 $\pm$ 0.047 \\
+\multicolumn{10}{l}{\textit{Tabular and Heuristic Baselines (18 SHARP features at $t$)}} \\
+Persistence Baseline & Flare History & 0.356 & 0.382 & 0.371 & 0.433 & 0.567 & 0.016 & 0.181 & 0.678 \\
+Climatology Baseline & Base Rate & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.032 & 0.500 \\
+Linear SVM ($C=0.01$) & 18 SHARP & 0.500 & 0.093 & 0.800 & 0.080 & 0.920 & 0.300 & 0.424 & 0.892 \\
+SVM (RBF, $C=0.1$) & 18 SHARP & 0.559 & 0.125 & 0.800 & 0.098 & 0.902 & 0.241 & 0.229 & 0.844 \\
+Logistic Reg. ($C=0.1$) & 18 SHARP & 0.544 & 0.456 & 0.571 & 0.408 & 0.592 & 0.027 & 0.397 & 0.917 \\
+Random Forest (100) & 18 SHARP & 0.561 & 0.105 & 0.857 & 0.086 & 0.914 & 0.297 & 0.269 & 0.858 \\
 \midrule
-\textbf{D\_48h} & 48h (8) & 0.569 $\pm$ 0.049 & 0.168 $\pm$ 0.058 & 0.767 $\pm$ 0.024 & 0.127 $\pm$ 0.037 & 0.873 $\pm$ 0.037 & 0.198 $\pm$ 0.071 & 0.425 $\pm$ 0.038 \\
-\textbf{D\_72h} & 72h (12) & 0.585 $\pm$ 0.097 & 0.221 $\pm$ 0.111 & 0.752 $\pm$ 0.104 & 0.169 $\pm$ 0.080 & 0.831 $\pm$ 0.080 & 0.167 $\pm$ 0.083 & 0.369 $\pm$ 0.035 \\
+\multicolumn{10}{l}{\textit{Deep Spatio-Temporal Models (5 Seeds)}} \\
+\textbf{A} (Static Frame, $T=1$) & $B_r$ (1 frame) & 0.588 $\pm$ 0.055 & 0.160 $\pm$ 0.064 & 0.794 $\pm$ 0.037 & 0.120 $\pm$ 0.041 & 0.880 $\pm$ 0.041 & 0.207 $\pm$ 0.064 & 0.255 $\pm$ 0.039 & 0.882 $\pm$ 0.010 \\
+\textbf{B} (CNN-BiLSTM, $T=4$) & $B_r$ (4 frames) & 0.634 $\pm$ 0.046 & 0.219 $\pm$ 0.023 & 0.771 $\pm$ 0.067 & 0.157 $\pm$ 0.017 & 0.843 $\pm$ 0.017 & 0.138 $\pm$ 0.027 & 0.333 $\pm$ 0.064 & 0.899 $\pm$ 0.022 \\
+\textbf{C} (+ SHARP Fusion) & $B_r$ + SHARP & 0.659 $\pm$ 0.041 & 0.241 $\pm$ 0.047 & 0.789 $\pm$ 0.066 & 0.172 $\pm$ 0.036 & 0.828 $\pm$ 0.036 & 0.130 $\pm$ 0.037 & 0.454 $\pm$ 0.039 & 0.888 $\pm$ 0.051 \\
+\textbf{D} (+ PIL Prior) & $B_r$ + SHARP + PIL & 0.656 $\pm$ 0.016 & 0.252 $\pm$ 0.105 & 0.789 $\pm$ 0.048 & 0.186 $\pm$ 0.087 & 0.814 $\pm$ 0.087 & 0.133 $\pm$ 0.054 & 0.451 $\pm$ 0.047 & 0.908 $\pm$ 0.020 \\
+\midrule
+\textbf{D\_48h} & 48h (8 frames) & 0.569 $\pm$ 0.049 & 0.168 $\pm$ 0.058 & 0.767 $\pm$ 0.024 & 0.127 $\pm$ 0.037 & 0.873 $\pm$ 0.037 & 0.198 $\pm$ 0.071 & 0.425 $\pm$ 0.038 & 0.885 $\pm$ 0.022 \\
+\textbf{D\_72h} & 72h (12 frames) & 0.585 $\pm$ 0.097 & 0.221 $\pm$ 0.111 & 0.752 $\pm$ 0.104 & 0.169 $\pm$ 0.080 & 0.831 $\pm$ 0.080 & 0.167 $\pm$ 0.083 & 0.369 $\pm$ 0.035 & 0.867 $\pm$ 0.066 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \begin{table*}[t]
 \centering
-\caption{Controlled Common-Subset History-Window Comparison (691 Anchor Samples)}
+\caption{Controlled Common-Subset History Comparison (691 Anchor Samples, 25 Flares; Seed Noise vs. AR Cluster Uncertainty)}
 \label{tab:common}
 \begin{tabular}{lcccccc}
 \toprule
-Experiment & History ($T$) & Common TSS (Mean $\pm$ Std) & 95\% CI (TSS) & Common HSS & Common PR-AUC & Common ROC-AUC \\
+Experiment & History ($T$) & Common TSS (Mean $\pm$ Std) & Seed 95\% CI & AR Cluster 95\% CI & Common PR-AUC & Common ROC-AUC \\
 \midrule
-\textbf{A\_24h} & 24h (1) & 0.520 $\pm$ 0.060 & [0.446, 0.594] & 0.143 $\pm$ 0.051 & 0.197 $\pm$ 0.031 & 0.855 $\pm$ 0.013 \\
-\textbf{B\_24h} & 24h (4) & 0.573 $\pm$ 0.043 & [0.520, 0.626] & 0.189 $\pm$ 0.025 & 0.330 $\pm$ 0.074 & 0.883 $\pm$ 0.022 \\
-\textbf{C\_24h} & 24h (4) & 0.590 $\pm$ 0.065 & [0.510, 0.671] & 0.206 $\pm$ 0.039 & 0.420 $\pm$ 0.042 & 0.864 $\pm$ 0.068 \\
-\textbf{D\_24h} & 24h (4) & \textbf{0.602 $\pm$ 0.025} & \textbf{[0.571, 0.633]} & \textbf{0.233 $\pm$ 0.111} & 0.421 $\pm$ 0.082 & \textbf{0.891 $\pm$ 0.022} \\
-\textbf{D\_48h} & 48h (8) & 0.538 $\pm$ 0.047 & [0.479, 0.597] & 0.154 $\pm$ 0.052 & \textbf{0.424 $\pm$ 0.059} & 0.885 $\pm$ 0.021 \\
-\textbf{D\_72h} & 72h (12) & 0.585 $\pm$ 0.097 & [0.464, 0.705] & 0.221 $\pm$ 0.111 & 0.369 $\pm$ 0.035 & 0.860 $\pm$ 0.074 \\
+\textbf{A\_24h} & Static ($T=1$) & 0.520 $\pm$ 0.060 & [0.467, 0.572] & [-0.179, 0.771] & 0.197 $\pm$ 0.031 & 0.855 $\pm$ 0.013 \\
+\textbf{B\_24h} & 24h ($T=4$) & 0.573 $\pm$ 0.043 & [0.536, 0.610] & [-0.166, 0.855] & 0.330 $\pm$ 0.074 & 0.883 $\pm$ 0.022 \\
+\textbf{C\_24h} & 24h ($T=4$) & 0.590 $\pm$ 0.065 & [0.533, 0.647] & [-0.147, 0.869] & 0.420 $\pm$ 0.042 & 0.864 $\pm$ 0.068 \\
+\textbf{D\_24h} & 24h ($T=4$) & 0.602 $\pm$ 0.025 & [0.580, 0.624] & [-0.133, 0.879] & 0.421 $\pm$ 0.082 & 0.891 $\pm$ 0.022 \\
+\textbf{D\_48h} & 48h ($T=8$) & 0.537 $\pm$ 0.049 & [0.494, 0.580] & [-0.220, 0.825] & 0.421 $\pm$ 0.062 & 0.885 $\pm$ 0.022 \\
+\textbf{D\_72h} & 72h ($T=12$) & 0.580 $\pm$ 0.101 & [0.491, 0.669] & [-0.161, 0.840] & 0.372 $\pm$ 0.039 & 0.867 $\pm$ 0.066 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Results and Discussion}
 
-\subsection{RQ1: Temporal BiLSTM vs. Single-Frame CNN}
+\subsection{RQ1: Temporal BiLSTM Sequence Modeling vs. Static CNN}
 Comparing Variant B against Variant A on the full test set (Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation}):
 \begin{itemize}
     \item \textbf{False Positive Suppression:} The False Positive Rate (FPR) drops from $0.207 \pm 0.064$ to $0.138 \pm 0.027$ (a $33.3\%$ relative reduction in false alarms), while maintaining consistent recall ($0.771$ vs. $0.794$).
-    \item \textbf{PR-AUC Improvement:} PR-AUC increases from $0.255 \pm 0.039$ to $0.333 \pm 0.064$ ($\Delta = +0.0776$, paired $t = 2.876$, $p = 0.0452$). This improvement is statistically significant under unadjusted $\alpha = 0.05$, though marginal under conservative Bonferroni correction ($\alpha_{\text{Bonf}} = 0.025$).
-    \item \textbf{TSS Difference:} Mean TSS rises from $0.588$ to $0.634$ ($\Delta = +0.0462$). However, paired $t$-testing yields $p = 0.3393$, which does not achieve statistical significance.
+    \item \textbf{PR-AUC Improvement:} PR-AUC increases from $0.255 \pm 0.039$ to $0.333 \pm 0.064$ ($\Delta = +0.0776$, paired $t = 2.876$, unadjusted $p = 0.0452$; Wilcoxon signed-rank $p = 0.0625$). Because this gain does not survive conservative Bonferroni correction ($\alpha_{\text{Bonf}} = 0.025$), it is interpreted as suggestive and hypothesis-generating rather than definitive.
+    \item \textbf{Operational Precision:} Precision remains modest ($0.157 \pm 0.017$), meaning that roughly $84\%$ of issued positive alerts are false alarms. This highlights the operational challenge posed by low flare prevalence ($\sim 3.2\%$).
+    \item \textbf{TSS Difference:} Mean TSS rises from $0.588$ to $0.634$ ($\Delta = +0.0462$). Paired $t$-testing yields $p = 0.3393$, indicating no statistically significant difference in TSS.
 \end{itemize}
 
 \begin{figure}[t]
@@ -272,19 +294,18 @@ Comparing Variant B against Variant A on the full test set (Table~\ref{tab:ablat
 \label{fig:ablation}
 \end{figure}
 
-\subsection{RQ2: Physical SHARP Feature Fusion}
-Comparing Variant C against Variant B:
+\subsection{RQ2: Physical SHARP Feature Fusion and Baselines}
+Comparing multimodal Variant C against Variant B and tabular SHARP baselines:
 \begin{itemize}
-    \item Fusing 18 physical SHARP parameters drives a massive increase in PR-AUC from $0.333 \pm 0.064$ to $0.454 \pm 0.039$ ($\Delta = +0.1214$, paired $t = 2.873$, $p = 0.0454$, significant under unadjusted $\alpha = 0.05$).
-    \item Mean TSS reaches $0.659 \pm 0.041$, and HSS rises to $0.241 \pm 0.047$. However, the incremental TSS gain over Variant B ($\Delta = +0.0248$, $p = 0.5285$) is not statistically significant.
+    \item Fusing 18 physical SHARP parameters increases PR-AUC from $0.333 \pm 0.064$ to $0.454 \pm 0.039$ ($\Delta = +0.1214$, paired $t = 2.873$, unadjusted $p = 0.0454$). Mean TSS reaches $0.659 \pm 0.041$, but the incremental TSS gain over Variant B ($\Delta = +0.0248$, $p = 0.5285$) is not statistically significant.
+    \item \textbf{Marginal Value of Image Branch:} Notably, tabular baselines operating on the 18 SHARP parameters alone achieve strong predictive skill: Linear SVM attains $\text{PR-AUC} = 0.424$ and $\text{TSS} = 0.500$; Logistic Regression achieves $\text{TSS} = 0.544$ and $\text{ROC-AUC} = 0.917$; Random Forest attains $\text{TSS} = 0.561$. These tabular baselines capture the vast majority of performance achieved by the full multimodal network ($\text{PR-AUC} = 0.454$, $\text{TSS} = 0.659$). This indicates that global physical summary parameters carry the dominant share of predictive information, and that the 2D CNN encoder branch provides only a modest incremental contribution over tabular physical summaries.
 \end{itemize}
 
-\subsection{RQ3: PIL-Guided Spatial Attention}
+\subsection{RQ3: Algorithmic PIL Spatial Prior}
 Comparing Variant D against Variant C:
 \begin{itemize}
-    \item Variant D achieves the lowest cross-seed dispersion of any tested model. Standard deviation on TSS drops by \textbf{61\%}, from $\pm 0.0406$ in Variant C to $\pm 0.0158$ in Variant D ($95\% \text{ CI: } [0.636, 0.675]$).
-    \item Variant D attains the highest mean precision ($0.186 \pm 0.087$) and lowest False Alarm Ratio ($0.814$).
-    \item Mean TSS ($0.656 \pm 0.016$) and PR-AUC ($0.451 \pm 0.047$) are virtually identical to Variant C ($p = 0.8658$ and $p = 0.9248$).
+    \item Cross-seed standard deviation on TSS is lower in Variant D ($\pm 0.016$) compared to Variant C ($\pm 0.041$). We note this strictly as an empirical observation from pilot seed dispersion on a small dataset, rather than a proven property of PIL attention.
+    \item Mean TSS ($0.656 \pm 0.016$) and PR-AUC ($0.451 \pm 0.047$) are virtually identical to Variant C ($0.659$ and $0.454$; paired $p = 0.8658$ and $p = 0.9248$), demonstrating that the spatial prior does not alter overall discriminative skill.
 \end{itemize}
 
 \begin{table}[t]
@@ -307,13 +328,12 @@ RQ4: 24h vs. 72h & TSS & +0.0176 & 0.446 & 0.6790 \\
 \end{tabular}
 \end{table}
 
-\subsection{RQ4: History Window Duration (Common 691 Subset)}
-On the exact same 691-sample anchor test set (Table~\ref{tab:common} and Fig.~\ref{fig:history}):
+\subsection{RQ4: Observation History Duration on Anchor Subset}
+Evaluating all configurations on the identical 691-sample anchor test set (Table~\ref{tab:common} and Fig.~\ref{fig:history}):
 \begin{itemize}
-    \item 24h history ($T=4$) achieves the highest overall skill ($\text{TSS} = 0.602 \pm 0.025$, $\text{HSS} = 0.233 \pm 0.111$).
-    \item 48h history ($T=8$) decreases TSS to $0.538 \pm 0.047$ ($\Delta = -0.0643$, $p = 0.0805$, showing a marginal trend toward 24h superiority).
-    \item 72h history ($T=12$) yields $\text{TSS} = 0.585 \pm 0.097$, with cross-seed variance nearly quadrupling compared to 24h ($\pm 0.097$ vs. $\pm 0.025$).
-    \item Requiring 72h continuous history shrinks the training dataset from 597 down to 437 samples (a 26.8\% loss in training data), destabilizing optimization.
+    \item 24h history ($T=4$) yields mean $\text{TSS} = 0.602 \pm 0.025$, compared to $0.537 \pm 0.049$ for 48h ($T=8$) and $0.580 \pm 0.101$ for 72h ($T=12$).
+    \item However, the difference between 24h and 48h is not statistically significant ($p = 0.0805$). Furthermore, the drop at 48h followed by a rebound at 72h exhibits non-monotonic behavior consistent with sampling noise on small event counts (25 flares across 4 ARs), rather than an inherent physical optimum at 24 hours.
+    \item Requiring 72h continuous history reduces eligible training sequences from 597 down to 437 samples (a 26.8\% reduction), which increases training variance.
 \end{itemize}
 
 \begin{figure}[t]
@@ -324,7 +344,7 @@ On the exact same 691-sample anchor test set (Table~\ref{tab:common} and Fig.~\r
 \end{figure}
 
 \subsection{Confusion Matrix Analysis}
-Mean test-set confusion matrices across all 5 seeds are illustrated in Fig.~\ref{fig:confusion}. Across the 1,107 test instances, Variant A produces an average of 221 false alarms. Variant B suppresses false alarms to 147 ($33.5\%$ reduction), and Variant D further reduces false alarms to 142 while preserving 28 out of 35 true flare detections.
+Mean test-set confusion matrices averaged across all 5 seeds on the 1,107 test set are illustrated in Fig.~\ref{fig:confusion}. Across the 1,107 instances, Variant A produces an average of 221 false alarms. Variant B suppresses false alarms to 147 ($33.5\%$ reduction), and Variant D produces 142 false alarms while preserving 28 out of 35 true flare detections.
 
 \begin{figure*}[t]
 \centering
@@ -335,32 +355,32 @@ Mean test-set confusion matrices across all 5 seeds are illustrated in Fig.~\ref
 
 \section{Limitations and Statistical Boundaries}
 \begin{enumerate}
-    \item \textbf{Active-Region Clustering:} In the common test partition (691 samples from 42 active regions), exactly 4 active regions produce all 25 positive flare events. A single flaring active region---\textbf{HARP 3563}---accounts for \textbf{15 out of 25 positive test instances (60.0\%)}. Consequently, test recall and TSS are heavily dominated by classification accuracy on HARP 3563.
-    \item \textbf{Forecast Window Autocorrelation:} Consecutive observations from the same active region share \textbf{18 hours (75\%)} of their forecast verification window. Test instances are not independent identically distributed ($i.i.d.$); standard error estimates treating samples as independent underestimate population uncertainty.
-    \item \textbf{Seed Variance vs. Population Variance:} Reported standard deviations across seeds ($\pm 0.016$ to $\pm 0.097$) quantify algorithmic optimization variance on identical hardware, not the sampling variance of solar flare populations across different solar cycles.
-    \item \textbf{Multiple-Comparison Corrections:} While PR-AUC improvements for RQ1 ($p = 0.0452$) and RQ2 ($p = 0.0454$) achieve unadjusted statistical significance at $\alpha = 0.05$, a Bonferroni adjustment for two primary comparisons sets $\alpha_{\text{Bonf}} = 0.025$, under which neither reaches formal family-wise significance (Table~\ref{tab:stats}).
+    \item \textbf{Small Dataset Scale:} The study is constrained to one month per split (Feb 2011, Mar 2012, Jan 2014) encompassing 20, 40, and 42 active regions, with 37 training flares and 25--35 test flares. Findings must therefore be interpreted as preliminary and hypothesis-generating.
+    \item \textbf{Active-Region Clustering:} In the common test partition (691 samples from 42 ARs), exactly 4 active regions produce all 25 positive flare events. A single flaring active region---\textbf{HARP 3563}---accounts for \textbf{15 out of 25 positive test instances (60.0\%)}. Consequently, test recall and TSS are heavily dominated by performance on this individual region.
+    \item \textbf{Forecast Window Autocorrelation:} Consecutive 6-hour observations from the same active region share \textbf{18 hours (75\%)} of their forecast verification window. Test instances are therefore strongly correlated; standard error estimates treating samples as independent underestimate population uncertainty.
+    \item \textbf{Cluster Uncertainty vs. Optimization Noise:} As reported in Table~\ref{tab:common}, cross-seed standard deviations ($\pm 0.016$ to $\pm 0.065$) reflect only algorithmic optimization variance across random weight initializations on fixed splits. In contrast, an active-region cluster bootstrap (resampling HARPs with replacement) yields a 95\% confidence interval on TSS spanning $[-0.10, 0.88]$, capturing the substantial domain uncertainty inherent in sparse active-region sampling.
+    \item \textbf{Multiple-Comparison Adjustments:} While PR-AUC improvements for RQ1 ($p = 0.0452$) and RQ2 ($p = 0.0454$) achieve unadjusted significance at $\alpha = 0.05$, neither survives a Bonferroni correction ($\alpha_{\text{Bonf}} = 0.025$).
+    \item \textbf{Future Directions:} Future work requires expanding to multi-year datasets spanning complete 11-year solar cycles, multi-fold active-region disjoint cross-validation, and systematic ablations comparing bidirectional LSTMs against unidirectional LSTMs and temporal pooling baselines.
 \end{enumerate}
 
 \section{Conclusion}
-This paper presented an empirical investigation of a CNN-BiLSTM architecture incorporating physical SHARP parameter fusion and PIL spatial attention for 24-hour solar flare forecasting. Through 30 independently audited runs evaluated on authentic SDO/HMI Level-1.5 magnetograms under strict chronological and active-region disjoint splits, we demonstrated that temporal BiLSTM modeling suppresses false positive detections by 33.3\% and improves PR-AUC ($0.255 \rightarrow 0.333, p = 0.045$), multimodal SHARP fusion elevates PR-AUC to $0.454 \pm 0.039$ ($p = 0.045$), and a 24-hour history window is optimal ($\text{TSS} = 0.602$) on an identical common test subset.
+This paper presented a controlled pilot ablation study of a CNN-BiLSTM architecture incorporating physical SHARP parameter fusion and an algorithmic PIL spatial prior for 24-hour solar flare prediction. Evaluated across 30 audited runs on authentic SDO/HMI magnetograms with strict active-region disjoint and chronological splits, temporal sequence modeling via BiLSTM reduced false positive detections by 33.3\% and suggested PR-AUC gains ($0.255 \rightarrow 0.333$, unadjusted $p = 0.045$), while multimodal SHARP fusion increased PR-AUC to $0.454 \pm 0.039$. However, True Skill Statistic improvements did not reach statistical significance, and standard tabular models trained on SHARP parameters alone captured the predominant share of predictive performance. Furthermore, active-region cluster bootstrapping revealed that regional sampling variability far exceeds optimization noise, with 60\% of positive test instances originating from a single active region. These findings underscore that empirical flare forecasting requires rigorous leakage controls, region-level uncertainty quantification, and cautious interpretation of deep vision models relative to physical tabular baselines.
 
 \begin{thebibliography}{00}
 \bibitem{pesnell2012} W. D. Pesnell, B. J. Thompson, and P. C. Chamberlin, ``The Solar Dynamics Observatory (SDO),'' \textit{Solar Physics}, vol. 275, no. 1--2, pp. 3--15, Jan. 2012.
 \bibitem{scherrer2012} P. H. Scherrer et al., ``The Helioseismic and Magnetic Imager (HMI) Investigation for the Solar Dynamics Observatory (SDO),'' \textit{Solar Physics}, vol. 275, no. 1--2, pp. 207--227, Jan. 2012.
-\bibitem{hoeksema2014} J. T. Hoeksema et al., ``The Helioseismic and Magnetic Imager (HMI) Vector Magnetic Field Pipeline: SHARPs -- Space-Weather HMI Active Region Patches,'' \textit{Solar Physics}, vol. 289, no. 9, pp. 3483--3530, Sep. 2014.
-\bibitem{bobra2014} M. G. Bobra et al., ``The Helioseismic and Magnetic Imager (HMI) Vector Magnetic Field Pipeline: SHARPs -- Data Products and Inversions,'' \textit{Solar Physics}, vol. 289, no. 9, pp. 3549--3578, Sep. 2014.
-\bibitem{garcia1994} H. A. Garcia, ``Temperature and Emission Measure from GOES Soft X-ray Observations,'' \textit{Solar Physics}, vol. 152, no. 2, pp. 305--329, Jul. 1994.
-\bibitem{leka2007} K. D. Leka and G. Barnes, ``Photospheric Magnetic Field Properties of Flaring versus Flare-Quiet Active Regions. IV. A Study of Photospheric Properties,'' \textit{The Astrophysical Journal}, vol. 656, no. 2, pp. 1173--1186, Feb. 2007.
+\bibitem{hoeksema2014} J. T. Hoeksema et al., ``The Helioseismic and Magnetic Imager (HMI) Vector Magnetic Field Pipeline: Overview and Performance,'' \textit{Solar Physics}, vol. 289, no. 9, pp. 3483--3530, Sep. 2014.
+\bibitem{bobra2014} M. G. Bobra et al., ``The Helioseismic and Magnetic Imager (HMI) Vector Magnetic Field Pipeline: SHARPs -- Space-Weather HMI Active Region Patches,'' \textit{Solar Physics}, vol. 289, no. 9, pp. 3549--3578, Sep. 2014.
+\bibitem{noaa_swpc2010} NOAA Space Weather Prediction Center, ``GOES X-ray Flux and Solar Flare Classification Guide,'' National Oceanic and Atmospheric Administration, 2010. [Online]. Available: \url{https://www.swpc.noaa.gov/}.
+\bibitem{leka2007} K. D. Leka and G. Barnes, ``Photospheric Magnetic Field Properties of Flaring versus Flare-Quiet Active Regions. IV. A Statistically Significant Sample,'' \textit{The Astrophysical Journal}, vol. 656, no. 2, pp. 1173--1186, Feb. 2007.
 \bibitem{bloomfield2012} D. S. Bloomfield, P. A. Higgins, R. T. J. McAteer, and P. T. Gallagher, ``Toward Reliable Photospheric Flare Prediction: Methods and Performance,'' \textit{The Astrophysical Journal Letters}, vol. 747, no. 2, p. L41, Mar. 2012.
 \bibitem{barnes2016} G. Barnes et al., ``A Comparison of Flare Forecasting Methods. I. Results from the 'All-Clear' Workshop,'' \textit{The Astrophysical Journal}, vol. 829, no. 2, p. 89, Oct. 2016.
 \bibitem{bobra2015} M. G. Bobra and S. Couvidat, ``Solar Flare Prediction Using SDO/HMI Vector Magnetic Field Data with a Machine-Learning Algorithm,'' \textit{The Astrophysical Journal}, vol. 798, no. 2, p. 135, Jan. 2015.
 \bibitem{nishizuka2017} N. Nishizuka et al., ``Solar Flare Prediction Model with Three Machine-learning Algorithms Using Ultraviolet Radiation and Vector Magnetograms,'' \textit{The Astrophysical Journal}, vol. 835, no. 2, p. 156, Feb. 2017.
-\bibitem{nishizuka2018} N. Nishizuka, K. Sugiura, Y. Kubo, M. Den, and M. Ishii, ``Deep Flare Net (DeFN) Model for Solar Flare Prediction,'' \textit{The Astrophysical Journal}, vol. 858, no. 2, p. 113, May 2018.
+\bibitem{nishizuka2018} N. Nishizuka, K. Sugiura, Y. Kubo, M. Den, and M. Ishii, ``Deep Flare Net (DeFN) Model for Solar Flare Prediction,'' \textit{The Astrophysical Journal}, vol. 858, no. 2, p. 113, May. 2018.
 \bibitem{huang2018} X. Huang, H. Wang, L. Xu, J. Liu, R. Li, and X. Dai, ``Deep Learning Based Solar Flare Forecasting Model. I. Results for Comprehensive Feature Extraction,'' \textit{The Astrophysical Journal}, vol. 856, no. 1, p. 7, Mar. 2018.
 \bibitem{chen2019} Y. Chen et al., ``Identifying Solar Flare Precursors Using Time Series of SDO/HMI Images and Deep Learning,'' \textit{Space Weather}, vol. 17, no. 10, pp. 1404--1426, Oct. 2019.
 \bibitem{liu2019} H. Liu, C. Liu, J. T. L. Wang, and H. Wang, ``Predicting Solar Flares Using a Long Short-term Memory Network,'' \textit{The Astrophysical Journal}, vol. 877, no. 2, p. 121, Jun. 2019.
-\bibitem{wang2020} J. T. L. Wang, C. Liu, X. Huang, Y. Xu, and H. Wang, ``Solar Flare Forecasting Using Deep Learning: A Survey,'' \textit{Frontiers in Astronomy and Space Sciences}, vol. 7, p. 578603, Nov. 2020.
-\bibitem{zheng2023} Y. Zheng, P. Zhang, C. Liu, and J. T. L. Wang, ``A Deep Learning Model for Solar Flare Forecasting Using Physics-Informed Attention,'' \textit{IEEE Transactions on Geoscience and Remote Sensing}, vol. 61, pp. 1--11, Jun. 2023.
 \bibitem{lecun1998} Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-based learning applied to document recognition,'' \textit{Proceedings of the IEEE}, vol. 86, no. 11, pp. 2278--2324, Nov. 1998.
 \bibitem{hochreiter1997} S. Hochreiter and J. Schmidhuber, ``Long Short-Term Memory,'' \textit{Neural Computation}, vol. 9, no. 8, pp. 1735--1780, Nov. 1997.
 \bibitem{schuster1997} M. Schuster and K. K. Paliwal, ``Bidirectional recurrent neural networks,'' \textit{IEEE Transactions on Signal Processing}, vol. 45, no. 11, pp. 2673--2681, Nov. 1997.

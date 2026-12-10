@@ -1,0 +1,7 @@
+config,device,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_p99_ms
+A_24h,cpu,1.125,1.067,1.272,1.927
+B_24h,cpu,2.893,2.84,3.062,3.767
+C_24h,cpu,3.734,3.633,4.188,4.908
+D_24h,cpu,3.761,3.73,4.148,4.888
+D_48h,cpu,7.006,6.843,8.069,9.013
+D_72h,cpu,10.705,10.605,12.096,12.862

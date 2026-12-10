@@ -1,0 +1,20 @@
+{
+  "tp": 2,
+  "fp": 0,
+  "fn": 23,
+  "tn": 666,
+  "recall": 0.08,
+  "precision": 1.0,
+  "far_ratio": 0.0,
+  "far_rate": 0.0,
+  "tss": 0.08,
+  "hss": 0.14355768712615186,
+  "roc_auc": 0.834954954954955,
+  "pr_auc": 0.4782563064309619,
+  "accuracy": 0.9667149059334298,
+  "balanced_accuracy": 0.54,
+  "all_neg_baseline_acc": 0.9638205766677856,
+  "class_prevalence": 0.036179449409246445,
+  "specificity": 1.0,
+  "threshold": 0.05
+}

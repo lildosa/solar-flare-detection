@@ -1,0 +1,16 @@
+batch_size: 32
+cadence_hours: 6
+epochs: 15
+experiment_id: C_24h
+loss: wbce
+lr: 0.0003
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+use_pil_attention: false
+use_sharp_fusion: true
+variant: C
+window_hours: 24

@@ -1,0 +1,7 @@
+config,device,gpu_allocated_mb,gpu_peak_mb,gpu_reserved_mb,cpu_ram_used_mb
+A_24h,cpu,0.0,0.0,0.0,0.0
+B_24h,cpu,0.0,0.0,0.0,0.0
+C_24h,cpu,0.0,0.0,0.0,0.0
+D_24h,cpu,0.0,0.0,0.0,0.0
+D_48h,cpu,0.0,0.0,0.0,0.0
+D_72h,cpu,0.0,0.0,0.0,0.0

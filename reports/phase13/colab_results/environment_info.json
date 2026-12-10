@@ -1,0 +1,13 @@
+{
+  "python_version": "3.11.16",
+  "pytorch_version": "2.14.1+cu130",
+  "cuda_available": false,
+  "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "cpu_count_logical": 12,
+  "cpu_count_physical": 12,
+  "ram_total_gb": 0.0,
+  "ram_available_gb": 0.0,
+  "cuda_version": null,
+  "gpu_name": "None (CPU Runtime)",
+  "gpu_total_memory_gb": 0.0
+}
